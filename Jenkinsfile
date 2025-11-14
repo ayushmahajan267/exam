@@ -24,7 +24,7 @@ pipeline {
         stage('Run Container') {
             steps {
                 script {
-                    sh 'docker run -d -p 8080:80 --name test_container $IMAGE_NAME:latest'
+                    sh 'docker run --name test_container $IMAGE_NAME:latest'
                 }
             }
         }
@@ -34,8 +34,8 @@ pipeline {
                 withCredentials([usernamePassword(credentialsId: 'docker', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
                     sh '''
                         echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
-                        docker tag $IMAGE_NAME:latest $DOCKER_USER/$IMAGE_NAME:latest
-                        docker push $DOCKER_USER/$IMAGE_NAME:latest
+                        docker tag $IMAGE_NAME:latest $DOCKERHUB_USER/$IMAGE_NAME:latest
+                        docker push $DOCKERHUB_USER/$IMAGE_NAME:latest
                     '''
                 }
             }
